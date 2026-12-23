@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal, professional IT support in Table View, Parklands, Blouberg and surrounding Cape Town areas. PC repairs, upgrades, data recovery and software support.">
+    <meta name="theme-color" content="#2c3e50">
+    <meta property="og:title" content="Table View Tech | Personal IT Support">
+    <meta property="og:description" content="Local computer repairs, upgrades, data recovery and software support in Table View and surrounding areas.">
     <title>Table View Tech</title>
     <style>
         * {
@@ -103,9 +107,10 @@
         
         /* ADDED: New CSS class to control SVG logo size and prevent stretching across full screen */
         .logo-svg {
-            width: 400px; /* Fixed width for consistency */
-            max-width: 400px; /* Prevents stretching beyond 400px */
-            height: 64px; /* Fixed height to maintain aspect ratio */
+            width: min(400px, 100%);
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 500 / 80;
             margin: 0 auto 0.8rem; /* Centers the logo horizontally */
             display: block; /* Required for margin auto centering to work */
             filter: drop-shadow(0 0 8px rgba(52, 152, 219, 0.4));
@@ -137,8 +142,7 @@
             
             /* CHANGED: Updated class name from .logo-ascii to .logo-svg */
             .logo-svg {
-                width: 300px; /* Smaller width for mobile devices */
-                height: 48px; /* Proportional height for mobile */
+                width: min(300px, 100%);
             }
         }
         
@@ -150,14 +154,14 @@
             background: white;
             border-radius: 8px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 2.5rem;
+            padding: clamp(1rem, 4vw, 2.5rem);
             position: relative;
             z-index: 1;
         }
         
         .contact-section {
             background: #f4f4f4;
-            padding: 2rem;
+            padding: clamp(1rem, 4vw, 2rem);
             border-radius: 8px;
         }
         
@@ -183,7 +187,10 @@
             border-radius: 4px;
             font-size: 1rem;
             font-family: Arial, sans-serif;
+            min-height: 48px;
         }
+
+        select { width: 100%; min-height: 48px; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; background: white; }
         
         textarea {
             resize: vertical;
@@ -199,6 +206,7 @@
             font-size: 1rem;
             cursor: pointer;
             transition: background 0.3s;
+            min-height: 48px;
         }
         
         button:hover {
@@ -230,6 +238,31 @@
 
         .services-section {
             margin-bottom: 3rem;
+        }
+
+        .intro { text-align: center; margin-bottom: 2rem; }
+        .intro h2 { margin-bottom: 0.5rem; }
+        .intro p { color: #555; }
+        .quick-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+        .quick-actions a, .mobile-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1rem; border-radius: 4px; background: #3498db; color: white; font-weight: bold; text-decoration: none; }
+        .quick-actions a.secondary { background: #1f2d3a; }
+        .business-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; text-align: center; }
+        .business-details div { background: #eef3f6; padding: 1rem; border-radius: 8px; }
+        .business-details strong { display: block; color: #2c3e50; margin-bottom: .25rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+        .full-width { grid-column: 1 / -1; }
+        .checkbox-group { display: flex; align-items: flex-start; gap: .5rem; }
+        .checkbox-group input { width: auto; min-height: 0; margin-top: .3rem; }
+        .mobile-actions { display: none; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        @media (max-width: 600px) {
+            header { padding: 1.5rem 1rem; }
+            main { margin: 1rem auto; }
+            .business-details, .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: auto; }
+            .mobile-actions { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; gap: .5rem; padding: .5rem; background: rgba(44,62,80,.97); }
+            .mobile-actions a { flex: 1; padding: .65rem .25rem; }
+            footer { padding-bottom: 5rem; }
         }
         
         .services-grid {
@@ -302,9 +335,22 @@
         </svg>
         <h1>Table View Tech</h1>
         <p>Providing personal, professional IT support.</p>
+        <div class="quick-actions" aria-label="Quick contact options">
+            <a href="https://wa.me/27727588619" class="secondary">WhatsApp</a>
+            <a href="mailto:info@tableviewtech.co.za" class="secondary">Email us</a>
+        </div>
     </header>
     
     <main>  
+        <section class="intro">
+            <h2>Local IT help when you need it</h2>
+            <p>Computer repairs, upgrades and support for homes and small businesses across the West Coast suburbs.</p>
+        </section>
+        <section class="business-details" aria-label="Business information">
+            <div><strong>Service area</strong>Table View, Parklands, Blouberg and surrounding areas</div>
+            <div><strong>Availability</strong>Appointments arranged Monday to Saturday</div>
+            <div><strong>Response time</strong>We aim to reply within one business day</div>
+        </section>
          <section class="services-section">
             <div class="services-grid">
                 <div class="service-card">
@@ -323,11 +369,6 @@
                 </div>
                 
                 <div class="service-card">
-                    <h3>Data Recovery</h3>
-                    <p>Retrieve data from corrupted or old hard drives</p>
-                </div>
-                
-                <div class="service-card">
                     <h3>Custom PCs</h3>
                     <p>Building of PCs to your budget and specifications.</p>
                 </div>
@@ -336,6 +377,7 @@
                     <h3>Upgrading PCs and Laptops</h3>
                     <p>Breathe new life into old hardware with simple hardware upgrades.</p>
                 </div>
+                <div class="service-card"><h3>Virus and Malware Removal</h3><p>Clean up infected devices and improve security.</p></div>
             </div>
         </section>
 
@@ -351,24 +393,34 @@
             </div>
             
             <form id="contactForm" action="https://formspree.io/f/xeeeenke" method="POST">
+                <div class="sr-only" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                <div class="form-grid">
                 <div class="form-group">
                     <label for="name">Name:</label>
                     <input type="text" id="name" name="name" required>
                 </div>
+                <div class="form-group"><label for="phone">Phone number:</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"></div>
+                <div class="form-group"><label for="device">Device type:</label><select id="device" name="device"><option value="">Please select</option><option>Desktop PC</option><option>Laptop</option><option>Other device</option></select></div>
+                <div class="form-group"><label for="category">What do you need help with?</label><select id="category" name="category"><option value="">Please select</option><option>Computer repair or troubleshooting</option><option>PC upgrade</option><option>Custom PC build</option><option>Software installation or support</option><option>Forgotten password or account access</option><option>Virus or malware removal</option><option>Other</option></select></div>
+                <div class="form-group"><label for="service-type">Collection or delivery:</label><select id="service-type" name="service_type"><option value="">Please select</option><option>Collection from me</option><option>Delivery to me</option><option>Not required</option></select></div>
                 
                 <div class="form-group">
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" required>
                 </div>
+                <div class="form-group"><label for="contact-method">Preferred contact method:</label><select id="contact-method" name="contact_method"><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div>
+                <div class="form-group"><label for="preferred-date">Preferred collection or appointment date:</label><input type="date" id="preferred-date" name="preferred_date"></div>
                 
                 <div class="form-group">
                     <label for="subject">Subject:</label>
                     <input type="text" id="subject" name="subject" required>
                 </div>
+                <div class="form-group full-width checkbox-group"><input type="checkbox" id="consent" name="consent" required><label for="consent">I agree to be contacted about this enquiry.</label></div>
+                </div>
                 
                 <div class="form-group">
                     <label for="message">Message:</label>
-                    <textarea id="message" name="message" required></textarea>
+                    <textarea id="message" name="message" required placeholder="Please do not include passwords, PINs, recovery codes, or other sensitive information."></textarea>
                 </div>
                 
                 <button type="submit" id="submitBtn">Send Message</button>
@@ -377,17 +429,20 @@
     </main>
     
     <footer>
-        <p>&copy; 2026 Andrew Nicolls. All rights reserved.</p>
+        <p>&copy; <span id="currentYear"></span> Andrew Nicolls. All rights reserved.</p>
     </footer>
+    <nav class="mobile-actions" aria-label="Mobile contact actions"><a href="tel:+27000000000">Call</a><a href="https://wa.me/27727588619">WhatsApp</a><a href="#contactForm">Enquire</a></nav>
     
     <script>
         const form = document.getElementById('contactForm');
         const submitBtn = document.getElementById('submitBtn');
         const successMsg = document.getElementById('successMessage');
         const errorMsg = document.getElementById('errorMessage');
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
         
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
+            if (document.getElementById('website').value) return;
             
             // Disable button and show loading state
             submitBtn.disabled = true;
